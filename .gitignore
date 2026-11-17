@@ -73,3 +73,23 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Third-party asset packs (licensed for use in a game, not for redistribution)
+/Assets/2D Assets/Sprites/
+/Assets/2D Assets/Sprites.meta
+/Assets/Vol 1/
+/Assets/Vol 1.meta
+/Assets/CrystalWorld/
+/Assets/CrystalWorld.meta
+/Assets/Gothicvania Swamp Artwork/
+/Assets/Gothicvania Swamp Artwork.meta
+/Assets/Martial Hero/
+/Assets/Martial Hero.meta
+/Assets/OArielG/
+/Assets/OArielG.meta
+/Assets/RockyWorld/
+/Assets/RockyWorld.meta
+/Assets/Sounds/
+/Assets/Sounds.meta
+/Assets/Bringer Of Death/
+/Assets/Bringer Of Death.meta
