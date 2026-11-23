@@ -23,6 +23,8 @@ public class SFXManager : MonoBehaviour
 
     public void PlaySFXClip(AudioClip audioClip, Transform spawnTransform, float volume)
     {
+       if (soundFXObject == null) return;
+
         // Spawn GameObject with AudioSource component
         GameObject audioObject = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity);
         AudioSource audioSource = audioObject.GetComponent<AudioSource>();
@@ -45,6 +47,8 @@ public class SFXManager : MonoBehaviour
 
      public void PlayRandomSFXClip(AudioClip[] audioClip, Transform spawnTransform, float volume)
     {
+       if (soundFXObject == null) return;
+
         //assign a random index
         int rand = Random.Range(0, audioClip.Length);
         

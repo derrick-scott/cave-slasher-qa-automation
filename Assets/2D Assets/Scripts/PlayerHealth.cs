@@ -42,12 +42,8 @@ public class PlayerHealth : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         playerController = GetComponent<PlatformerCharacter2D>();
         inputController = GetComponent<Platformer2DUserControl>();
-    }
-
-    void Start()
-    {
+        animator = GetComponent<Animator>();
         currentHealth = maxHealth;
-        animator = GetComponent<Animator>(); 
     }
     
     public int GetCurrentHealth()
@@ -63,9 +59,11 @@ public class PlayerHealth : MonoBehaviour
             Debug.Log("Player is immune to damage");
             return;
         }
-
-        var player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlatformerCharacter2D>();
-        StartCoroutine(player.ScreenShake(0.1f, 0.2f));
+        
+        if (playerController != null)
+        {
+            StartCoroutine(playerController.ScreenShake(0.1f, 0.2f));
+        }
 
         Debug.Log("Player took damage: " + damage);
 
