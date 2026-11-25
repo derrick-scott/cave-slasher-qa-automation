@@ -51,6 +51,9 @@ public class Enemy : MonoBehaviour
     }
     private EnemyState currentState = EnemyState.Normal;
 
+    public int CurrentHealth => currentHealth;
+    public bool IsDying => isDying;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
