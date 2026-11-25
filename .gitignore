@@ -99,3 +99,6 @@ crashlytics-build.properties
 # Misc.
 /Assets/Editor/
 /Assets/Editor.meta
+
+# Unity Test Framework temporary scenes
+InitTestScene*
