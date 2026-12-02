@@ -39,8 +39,9 @@ public class AttackCollider : MonoBehaviour
                 // Trigger the full hit response (includes color flash, animations, etc.)
                 enemy.OnHitByPlayer(knockbackDir);
                 
-                // Apply damage
-                enemy.TakeDamage(1);
+                // Apply damage using the attacker's damage value (falls back to 1 if no owner was set)
+                int damage = owner != null ? owner.attackDamage : 1;
+                enemy.TakeDamage(damage);
             }
             
             Debug.Log("Attack hit enemy - should trigger screen shake and color flash");

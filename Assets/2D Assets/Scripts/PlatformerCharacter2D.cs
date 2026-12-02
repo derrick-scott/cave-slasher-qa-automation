@@ -37,6 +37,7 @@ namespace UnityStandardAssets._2D
         public GameObject attackColliderPrefab1;
         public float offsetX = 1.0f;
         public float offsetY = 0.0f;
+        public int attackDamage = 1;
         
         [Header("Combat Settings")]
         public bool allowAttackMovement = true;
