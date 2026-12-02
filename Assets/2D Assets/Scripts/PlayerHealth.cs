@@ -287,7 +287,10 @@ public class PlayerHealth : MonoBehaviour
     private void RestorePlayerControl()
     {
         // reset attack state
-        playerController.ForceResetAttackState();
+        if (playerController != null)
+        {
+            playerController.ForceResetAttackState();
+        }
 
         isKnockedBack = false;
         knockbackTimer = 0f;
