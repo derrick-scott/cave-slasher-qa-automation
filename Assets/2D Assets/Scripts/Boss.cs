@@ -8,7 +8,6 @@ public class Boss : MonoBehaviour
     public float detectionRange = 5f;
     public int damageAmount = 10;
     public float attackRange = 4f;
-    public bool faceRight = true;
     public int maxHealth = 3;
     
     [Header("Knockback Settings")]
@@ -149,19 +148,16 @@ public class Boss : MonoBehaviour
         // Instantiate the attack collider prefab
         GameObject attackCollider = Instantiate(attackColliderPrefab, transform.position, Quaternion.identity);
 
-        // Position the attack collider based on facing direction
-        if (faceRight)
-        {
-            attackCollider.transform.position += new Vector3(1.0f, 0f, 0f);
-        }
-        else
-        {
-            attackCollider.transform.position += new Vector3(-1.0f, 0f, 0f);
-        }
+        // The hitbox art is authored for a boss facing left. Facing right mirrors it
+        // with a 180 degree turn and a mirrored spawn offset.
+        // The sprite faces left at positive scale and right at negative scale (see FlipSprite).
+        bool facingRight = transform.localScale.x < 0f;
 
-        // Adjust rotation based on facing direction
+        float spawnOffset = facingRight ? -1.0f : 1.0f;
+        attackCollider.transform.position += new Vector3(spawnOffset, 0f, 0f);
+
         Vector3 eulerRotation = attackCollider.transform.eulerAngles;
-        eulerRotation.y = faceRight ? 0f : 180f;
+        eulerRotation.y = facingRight ? 180f : 0f;
         attackCollider.transform.eulerAngles = eulerRotation;
 
         // Ignore collisions between the hitbox and the boss
@@ -353,18 +349,13 @@ public class Boss : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    void FlipSprite(bool faceRight)
+    void FlipSprite(bool faceLeft)
     {
-        // Determine the direction to flip the sprite based on the argument
-        float facingDirection = faceRight ? 1f : -1f;
+        // Positive scale faces left, negative faces right (the sprite art faces left)
+        float facingDirection = faceLeft ? 1f : -1f;
 
-        // Get the current local scale of the enemy
         Vector3 scale = transform.localScale;
-
-        // Set the scale's x component to the facing direction
         scale.x = Mathf.Abs(scale.x) * facingDirection;
-
-        // Apply the new scale to the enemy's local scale
         transform.localScale = scale;
     }
 }
