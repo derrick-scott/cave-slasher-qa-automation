@@ -28,8 +28,10 @@ public class BossTests
         // Stand-in for the BossAttackCollider prefab: a plain trigger box, kept far away
         hitboxTemplate = new GameObject("HitboxTemplate");
         hitboxTemplate.transform.position = new Vector3(1000f, 1000f, 0f);
-        hitboxTemplate.AddComponent<BoxCollider2D>().isTrigger = true;
-
+        // Mirrors the real prefab: the shape is offset 5 units to the left at no rotation
+        var templateBox = hitboxTemplate.AddComponent<BoxCollider2D>();
+        templateBox.isTrigger = true;
+        templateBox.offset = new Vector2(-5f, 0f);
         // Boss is built inactive so settings apply before Start runs
         bossObject = new GameObject("Boss");
         bossObject.SetActive(false);
@@ -107,8 +109,15 @@ public class BossTests
         Assert.AreEqual(healthAtDeath, boss.CurrentHealth);
     }
 
+      // Where the hitbox actually covers: the collider's center in world space
+    private float HitboxCenterX(GameObject hitbox)
+    {
+        var box = hitbox.GetComponent<BoxCollider2D>();
+        return hitbox.transform.TransformPoint(box.offset).x;
+    }
+
     [UnityTest]
-    public IEnumerator SpawnAttackHitbox_PlayerOnRight_SpawnsOnRightSide()
+    public IEnumerator SpawnAttackHitbox_PlayerOnRight_HitboxCoversRightSide()
     {
         playerObject.transform.position = new Vector3(6f, 0f, 0f);
         yield return StartBoss(3);
@@ -116,11 +125,11 @@ public class BossTests
 
         GameObject hitbox = boss.SpawnAttackHitbox();
 
-        Assert.Greater(hitbox.transform.position.x, boss.transform.position.x);
+        Assert.Greater(HitboxCenterX(hitbox), boss.transform.position.x);
     }
 
     [UnityTest]
-    public IEnumerator SpawnAttackHitbox_PlayerOnLeft_SpawnsOnLeftSide()
+    public IEnumerator SpawnAttackHitbox_PlayerOnLeft_HitboxCoversLeftSide()
     {
         playerObject.transform.position = new Vector3(-6f, 0f, 0f);
         yield return StartBoss(3);
@@ -128,6 +137,6 @@ public class BossTests
 
         GameObject hitbox = boss.SpawnAttackHitbox();
 
-        Assert.Less(hitbox.transform.position.x, boss.transform.position.x);
+        Assert.Less(HitboxCenterX(hitbox), boss.transform.position.x);
     }
 }
