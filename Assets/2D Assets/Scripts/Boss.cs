@@ -41,6 +41,8 @@ public class Boss : MonoBehaviour
 
     private PlayerHealth playerHealth;
 
+    public int CurrentHealth => currentHealth;
+    public bool IsDead => dead;
 
     void Start()
     {
@@ -129,49 +131,48 @@ public class Boss : MonoBehaviour
         SFXManager.instance.PlayRandomSFXClip(BossSwingClips, transform, 1f);
     }
    
-    //animation event   
+    //animation event
     public void OnAttackHit()
     {
         //play sound
         SFXManager.instance.PlayRandomSFXClip(BossImpactClips, transform, 0.5f);
 
-        //spawn attack collider
-        GameObject attackCollider = null; // Declare attackCollider here
-
-        // Check if the boss is still in the attack animation
+        // Only spawn the hitbox while the boss is still in the attack animation
         if (animator.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
         {
-            // Instantiate the attack collider prefab
-            attackCollider = Instantiate(attackColliderPrefab, transform.position, Quaternion.identity);
-        }
-
-        // Position the attack collider based on facing direction
-        
-        if (attackCollider != null)
-        {
-            if (faceRight)
-                {
-                    attackCollider.transform.position += new Vector3(1.0f, 0f, 0f); // Adjust the offset as needed
-                }
-            else
-                {
-                    attackCollider.transform.position += new Vector3(-1.0f, 0f, 0f); // Adjust the offset as needed
-                }
-
-                // Adjust rotation based on facing direction
-                Vector3 eulerRotation = attackCollider.transform.eulerAngles;
-                eulerRotation.y = faceRight ? 0f : 180f;
-                attackCollider.transform.eulerAngles = eulerRotation;
-
-                // Set the attack collider's owner to ignore collisions with the boss
-                Physics2D.IgnoreCollision(attackCollider.GetComponent<Collider2D>(), GetComponent<Collider2D>());
-
-                // Destroy the attack collider after a short duration
-                Destroy(attackCollider, 0.05f); // Adjust the duration as needed
-
+            SpawnAttackHitbox();
         }
     }
 
+    public GameObject SpawnAttackHitbox()
+    {
+        // Instantiate the attack collider prefab
+        GameObject attackCollider = Instantiate(attackColliderPrefab, transform.position, Quaternion.identity);
+
+        // Position the attack collider based on facing direction
+        if (faceRight)
+        {
+            attackCollider.transform.position += new Vector3(1.0f, 0f, 0f);
+        }
+        else
+        {
+            attackCollider.transform.position += new Vector3(-1.0f, 0f, 0f);
+        }
+
+        // Adjust rotation based on facing direction
+        Vector3 eulerRotation = attackCollider.transform.eulerAngles;
+        eulerRotation.y = faceRight ? 0f : 180f;
+        attackCollider.transform.eulerAngles = eulerRotation;
+
+        // Ignore collisions between the hitbox and the boss
+        Physics2D.IgnoreCollision(attackCollider.GetComponent<Collider2D>(), GetComponent<Collider2D>());
+
+        // Destroy the attack collider after a short duration
+        Destroy(attackCollider, 0.05f);
+
+        return attackCollider;
+    }
+    
     public void OnAttackScream()
     {
       SFXManager.instance.PlayRandomSFXClip(BossScreamClips, transform, 1f);
