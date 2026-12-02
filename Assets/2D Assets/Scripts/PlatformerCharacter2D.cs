@@ -300,7 +300,9 @@ namespace UnityStandardAssets._2D
                 StartCoroutine(ClearProcessedCollision(other.gameObject, 1.5f));
 
                 SFXManager.instance.PlaySFXClip(hitSound, transform, 1f);
-                Vector2 knockbackDir = Vector2.left;
+                // Push the player away from the side the attack came from
+                float pushDirection = Mathf.Sign(transform.position.x - other.transform.position.x);
+                Vector2 knockbackDir = new Vector2(pushDirection, 0f);
                 playerHealth.ApplyKnockback(knockbackDir);              
 
                 playerHealth.TakeDamage(1);
