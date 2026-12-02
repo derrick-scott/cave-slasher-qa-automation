@@ -13089,6 +13089,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3224561951847973830, guid: 78595b8fd34643443871c63798d80c15, type: 3}
+      propertyPath: maxHealth
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3224561951847973830, guid: 78595b8fd34643443871c63798d80c15, type: 3}
       propertyPath: shouldFlip
       value: 0
       objectReference: {fileID: 0}

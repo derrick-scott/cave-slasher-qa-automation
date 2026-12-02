@@ -274,7 +274,7 @@ namespace UnityStandardAssets._2D
             ResetAttackFlags();
         }
 
-        // Public method to force reset attack state (call this when knockback ends)
+        // Public method to force reset attack state 
         public void ForceResetAttackState()
         {
             isAttacking = false;

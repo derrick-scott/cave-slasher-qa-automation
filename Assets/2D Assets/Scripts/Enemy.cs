@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using System.Collections;
-
 using System.Collections.Generic;
 
 public class Enemy : MonoBehaviour
@@ -28,7 +27,6 @@ public class Enemy : MonoBehaviour
     
     private int currentHealth;
     private bool isHit = false;
-    private int hitsTaken = 0;
     private bool isKnockedBack = false;
     private float originalMoveSpeed;
     private bool isDying = false;
@@ -210,9 +208,8 @@ public class Enemy : MonoBehaviour
         if (currentState == EnemyState.Dying) return;
         
         currentHealth -= damage;
-        hitsTaken++;
 
-        if (currentHealth <= 0 || hitsTaken >= 3)
+        if (currentHealth <= 0)
         {
             Die(); 
         }
@@ -234,11 +231,10 @@ public class Enemy : MonoBehaviour
         // Disable ALL colliders to prevent any interactions
         Collider2D[] colliders = GetComponents<Collider2D>();
         foreach (Collider2D col in colliders)
-    {
-        col.enabled = false;
-    }
+        {
+            col.enabled = false;
+        }
     
-
         animator.SetTrigger("death");
     }
 
