@@ -82,6 +82,17 @@ public class CombatIntegrationTests
         createdObjects.Add(go);
     }
 
+    private void CreateBossHitbox(Vector3 position)
+    {
+        var go = new GameObject("BossHitbox");
+        go.tag = "BossAttack";
+        go.transform.position = position;
+        var box = go.AddComponent<BoxCollider2D>();
+        box.isTrigger = true;
+        box.size = new Vector2(3f, 3f);
+        createdObjects.Add(go);
+    }
+
     // Lets physics events fire and the hit-stop slowdown finish
     private IEnumerator WaitForPhysics()
     {
@@ -146,5 +157,23 @@ public class CombatIntegrationTests
         yield return WaitForPhysics();
         Assert.AreEqual(4, tagged.CurrentHealth, "Control failed: the tagged enemy was not hit, so overlap did not happen");
         Assert.AreEqual(5, untagged.CurrentHealth);
+    }
+
+    [UnityTest]
+    public IEnumerator BossAttack_HitboxOnRightOfPlayer_KnocksPlayerLeft()
+    {
+        yield return null;
+        CreateBossHitbox(new Vector3(1f, 0f, 0f));
+        yield return WaitForPhysics();
+        Assert.Less(playerObject.GetComponent<Rigidbody2D>().velocity.x, 0f);
+    }
+
+    [UnityTest]
+    public IEnumerator BossAttack_HitboxOnLeftOfPlayer_KnocksPlayerRight()
+    {
+        yield return null;
+        CreateBossHitbox(new Vector3(-1f, 0f, 0f));
+        yield return WaitForPhysics();
+        Assert.Greater(playerObject.GetComponent<Rigidbody2D>().velocity.x, 0f);
     }
 }
