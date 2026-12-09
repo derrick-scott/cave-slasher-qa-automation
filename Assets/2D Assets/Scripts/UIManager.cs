@@ -138,6 +138,12 @@ public class UIManager : MonoBehaviour
     
    public void TogglePause()
     {
+        // Do not open the pause menu while another screen (win or game over) has already frozen the game
+        if (!isPaused && Time.timeScale == 0f)
+        {
+            return;
+        }
+        
         isPaused = !isPaused;
         
         if (isPaused)
