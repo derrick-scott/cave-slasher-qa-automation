@@ -30,6 +30,10 @@ public class PlayerHealth : MonoBehaviour
     public bool isDamageImmune = false;
     private float damageImmunityTimer = 0f;
 
+    [Header("Death Screen")]
+    public float deathScreenFallbackDelay = 3f;
+    private bool deathScreenShown = false;
+
     private bool isKnockedBack = false;
     private float knockbackTimer = 0f;
     private Vector2 knockbackDirection;
@@ -189,8 +193,22 @@ public class PlayerHealth : MonoBehaviour
         {
             playerController.m_Dead = true;
         }
+
+        StartCoroutine(ShowDeathScreenFallback());
     }
     
+    // Safety net: the death screen normally appears from an animation event at the end of the
+    // death animation. If that animation never plays (BUG-007), show the screen anyway.
+    private IEnumerator ShowDeathScreenFallback()
+    {
+        yield return new WaitForSeconds(deathScreenFallbackDelay);
+
+        if (!deathScreenShown)
+        {
+            DeathScreen();
+        }
+    }
+
     public void ApplyKnockback(Vector2 direction)
     {
         if (isDamageImmune || isKnockedBack || (playerController != null && playerController.m_Dead)) return;
@@ -336,23 +354,25 @@ public class PlayerHealth : MonoBehaviour
     
     public void DeathScreen()
     {
-            // Disable the animator
-            animator.enabled = false;
+        deathScreenShown = true;
 
-            gameOverText.enabled = true;
+        // Disable the animator
+        animator.enabled = false;
+
+        gameOverText.enabled = true;
             
-            // This freezes the game
-            Time.timeScale = 0;
+        // This freezes the game
+        Time.timeScale = 0;
         
-            if (Restart != null)
-            {
-                Restart.gameObject.SetActive(true);
-            }
+        if (Restart != null)
+        {
+             Restart.gameObject.SetActive(true);
+        }
 
-            if (Quit != null)
-            {
-                Quit.gameObject.SetActive(true);
-            }
+        if (Quit != null)
+        {
+             Quit.gameObject.SetActive(true);
+        }
     }
 
     // Getter for knockback state - useful for other scripts
