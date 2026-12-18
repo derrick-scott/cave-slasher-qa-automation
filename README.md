@@ -125,7 +125,7 @@ Each defect that has an automated test follows this path. A suspected defect is 
 
 ### Defect Evidence: BUG-002 After the Fix
 
-![BUG-002 Passing Tests](docs/evidence/screenshots/BUG-002-tests-green.png)
+![BUG-002 Passing Tests](docs/evidence/screenshots/BUG-002-test-green.png)
 
 ### Defect Evidence: BUG-002 Recording Before the Fix
 
