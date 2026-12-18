@@ -104,3 +104,5 @@ crashlytics-build.properties
 InitTestScene*
 Assets/Sprites.meta
 /Assets/Sprites
+/Assets/ScreenshotTools
+Assets/ScreenshotTools.meta

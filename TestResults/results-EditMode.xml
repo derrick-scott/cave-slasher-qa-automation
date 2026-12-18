@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Passed" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.0874774">
+  <test-suite type="TestSuite" id="1025" name="Cave Slasher" fullname="Cave Slasher" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.087477" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1046" name="EditMode.dll" fullname="C:/Users/rolli/Documents/School Stuff/Game Design/Unity Projects/cave-slasher/Library/ScriptAssemblies/EditMode.dll" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.073329" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14692" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestFixture" id="1026" name="ProjectConfigurationTests" fullname="ProjectConfigurationTests" classname="ProjectConfigurationTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.070056" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1034" name="BuildSettings_EnabledScenes_ExistOnDisk" fullname="ProjectConfigurationTests.BuildSettings_EnabledScenes_ExistOnDisk" methodname="BuildSettings_EnabledScenes_ExistOnDisk" classname="ProjectConfigurationTests" runstate="Runnable" seed="908000420" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.024189" asserts="0">
+          <properties />
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1041" name="PlayerAction_HasDocumentedKeyboardBinding" fullname="ProjectConfigurationTests.PlayerAction_HasDocumentedKeyboardBinding" classname="ProjectConfigurationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.011319" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1035" name="PlayerAction_HasDocumentedKeyboardBinding(&quot;Move&quot;,&quot;&lt;Keyboard&gt;/a&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasDocumentedKeyboardBinding(&quot;Move&quot;,&quot;&lt;Keyboard&gt;/a&quot;)" methodname="PlayerAction_HasDocumentedKeyboardBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="222426942" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.004754" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1036" name="PlayerAction_HasDocumentedKeyboardBinding(&quot;Move&quot;,&quot;&lt;Keyboard&gt;/d&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasDocumentedKeyboardBinding(&quot;Move&quot;,&quot;&lt;Keyboard&gt;/d&quot;)" methodname="PlayerAction_HasDocumentedKeyboardBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="1659384151" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000523" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1037" name="PlayerAction_HasDocumentedKeyboardBinding(&quot;Jump&quot;,&quot;&lt;Keyboard&gt;/space&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasDocumentedKeyboardBinding(&quot;Jump&quot;,&quot;&lt;Keyboard&gt;/space&quot;)" methodname="PlayerAction_HasDocumentedKeyboardBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="561881508" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000460" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1038" name="PlayerAction_HasDocumentedKeyboardBinding(&quot;Attack1&quot;,&quot;&lt;Keyboard&gt;/z&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasDocumentedKeyboardBinding(&quot;Attack1&quot;,&quot;&lt;Keyboard&gt;/z&quot;)" methodname="PlayerAction_HasDocumentedKeyboardBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="238065728" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000445" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1039" name="PlayerAction_HasDocumentedKeyboardBinding(&quot;Pause&quot;,&quot;&lt;Keyboard&gt;/escape&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasDocumentedKeyboardBinding(&quot;Pause&quot;,&quot;&lt;Keyboard&gt;/escape&quot;)" methodname="PlayerAction_HasDocumentedKeyboardBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="1349151986" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000437" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1040" name="PlayerAction_HasDocumentedKeyboardBinding(&quot;Pause&quot;,&quot;&lt;Keyboard&gt;/p&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasDocumentedKeyboardBinding(&quot;Pause&quot;,&quot;&lt;Keyboard&gt;/p&quot;)" methodname="PlayerAction_HasDocumentedKeyboardBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="1195827783" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000662" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1045" name="PlayerAction_HasGenericGamepadBinding" fullname="ProjectConfigurationTests.PlayerAction_HasGenericGamepadBinding" classname="ProjectConfigurationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.003107" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1042" name="PlayerAction_HasGenericGamepadBinding(&quot;Jump&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasGenericGamepadBinding(&quot;Jump&quot;)" methodname="PlayerAction_HasGenericGamepadBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="640543728" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000798" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1043" name="PlayerAction_HasGenericGamepadBinding(&quot;Attack1&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasGenericGamepadBinding(&quot;Attack1&quot;)" methodname="PlayerAction_HasGenericGamepadBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="755492270" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000516" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1044" name="PlayerAction_HasGenericGamepadBinding(&quot;Pause&quot;)" fullname="ProjectConfigurationTests.PlayerAction_HasGenericGamepadBinding(&quot;Pause&quot;)" methodname="PlayerAction_HasGenericGamepadBinding" classname="ProjectConfigurationTests" runstate="Runnable" seed="742534455" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000445" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1033" name="RequiredTag_ExistsInProject" fullname="ProjectConfigurationTests.RequiredTag_ExistsInProject" classname="ProjectConfigurationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.008109" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1027" name="RequiredTag_ExistsInProject(&quot;Player&quot;)" fullname="ProjectConfigurationTests.RequiredTag_ExistsInProject(&quot;Player&quot;)" methodname="RequiredTag_ExistsInProject" classname="ProjectConfigurationTests" runstate="Runnable" seed="1930506468" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.003788" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1028" name="RequiredTag_ExistsInProject(&quot;Enemy&quot;)" fullname="ProjectConfigurationTests.RequiredTag_ExistsInProject(&quot;Enemy&quot;)" methodname="RequiredTag_ExistsInProject" classname="ProjectConfigurationTests" runstate="Runnable" seed="1380361941" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000502" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1029" name="RequiredTag_ExistsInProject(&quot;PlayerAttack&quot;)" fullname="ProjectConfigurationTests.RequiredTag_ExistsInProject(&quot;PlayerAttack&quot;)" methodname="RequiredTag_ExistsInProject" classname="ProjectConfigurationTests" runstate="Runnable" seed="1532852421" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000421" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1030" name="RequiredTag_ExistsInProject(&quot;BossAttack&quot;)" fullname="ProjectConfigurationTests.RequiredTag_ExistsInProject(&quot;BossAttack&quot;)" methodname="RequiredTag_ExistsInProject" classname="ProjectConfigurationTests" runstate="Runnable" seed="508133391" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000417" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1031" name="RequiredTag_ExistsInProject(&quot;Spikes&quot;)" fullname="ProjectConfigurationTests.RequiredTag_ExistsInProject(&quot;Spikes&quot;)" methodname="RequiredTag_ExistsInProject" classname="ProjectConfigurationTests" runstate="Runnable" seed="1697013153" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000452" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1032" name="RequiredTag_ExistsInProject(&quot;Win&quot;)" fullname="ProjectConfigurationTests.RequiredTag_ExistsInProject(&quot;Win&quot;)" methodname="RequiredTag_ExistsInProject" classname="ProjectConfigurationTests" runstate="Runnable" seed="95768169" result="Passed" start-time="2026-12-15 23:19:24Z" end-time="2026-12-15 23:19:24Z" duration="0.000429" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
