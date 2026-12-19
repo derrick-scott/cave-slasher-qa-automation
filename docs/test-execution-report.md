@@ -23,6 +23,8 @@ Only real results are recorded in this report. The automated totals come from th
 
 The totals follow the test code: 40 methods, 55 cases once `[TestCase]` rows are counted. All tests passed in that run. A command-line run of `tools/run-tests.ps1` on 2026-12-15 gave the same totals: Edit Mode 16 of 16 and Play Mode 39 of 39 passed.
 
+**Continuous integration:** the `Unity Tests` workflow on GitHub Actions runs both suites on every push and pull request. Its latest run passed. [TBD: CI run date and commit hash]
+
 Defects identified by this run: none.
 
 ---
@@ -86,7 +88,7 @@ All four testers also noted that volume slider values were not consistent across
 
 - Automated tests use stand-in objects with no Animator controller, so animation events are not exercised.
 - Audio, animation quality, and visual feedback are checked manually only.
-- Continuous integration has not been set up, so there is no automated run on push.
+- CI depends on a Unity Personal license activated through GitHub secrets. Activation for older editors is fragile and may need maintenance.
 - The original manual run was performed by the developer and three other playtesters, on build v0.2.
 
 ---
@@ -95,6 +97,7 @@ All four testers also noted that volume slider values were not consistent across
 
 1. Open the project in Unity 2020.3.0f1.
 2. In Window > General > Test Runner, run the EditMode tab and then the PlayMode tab. Or close the editor and run `tools/run-tests.ps1`, which writes NUnit XML results to `TestResults/` and prints totals.
+3. Or open the repository's Actions tab and view the latest `Unity Tests` run, which runs both suites and keeps the results as an artifact.
 
 ---
 

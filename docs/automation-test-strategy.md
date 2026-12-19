@@ -78,6 +78,8 @@ Assets/
 
 **From the command line (Windows):** close the Unity editor first, then run `tools/run-tests.ps1` from the repository root. It runs both platforms in batch mode, writes NUnit XML results to `TestResults/`, and prints totals. Add `-UnityPath` if Unity is not at the default Hub location.
 
+**Continuous integration:** the workflow in `.github/workflows/unity-tests.yml` runs both suites with GameCI's `unity-test-runner` on an Ubuntu container whenever code is pushed to the main branch or a pull request is opened, and it can be started by hand from the Actions tab. The `Library` folder is cached to speed up later runs, and the test results are uploaded as a downloadable artifact. Unity is activated with the Unity account email, password, and license serial, stored as GitHub secrets (`UNITY_EMAIL`, `UNITY_PASSWORD`, `UNITY_SERIAL`) and never committed to the repository.
+
 ---
 
 ## 7. Assertions
@@ -116,7 +118,7 @@ Changes were kept small and separated from bug fixes. Examples: initializing `Pl
 - Tests use real time for immunity and invincibility windows (0.1 to 0.4 seconds), which could be flaky on a slow machine.
 - Stand-in objects may not match the real prefabs; manual checks cover the gap.
 - Audio, animation, and visual feedback are not verified automatically.
-- Continuous integration is not set up (see future opportunities).
+- CI depends on a Unity Personal license activated through GitHub secrets. Activation for older editors is fragile and may need maintenance.
 
 ---
 
@@ -202,7 +204,6 @@ For each test, the preconditions are the fixture built in `SetUp`, the input is 
 
 ## 15. Future automation opportunities
 
-- Continuous integration with GitHub Actions (needs a Unity license activation step; evaluated separately and not claimed here).
 - Play Mode tests that use a real Animator controller to exercise animation events (needs assets or a purpose-built controller).
 - Counting audio calls through a test spy to cover the double scream defect.
 - Jump and ground detection tests with proper physics layers.

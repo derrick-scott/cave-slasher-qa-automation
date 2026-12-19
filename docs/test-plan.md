@@ -95,6 +95,7 @@ Functional, unit-level (single component), integration (two components passing a
 | Input System 1.0.2 | Game input; validated by configuration tests |
 | Git and GitHub Desktop | Version control, with separate commits for tests and fixes |
 | Jira | Original defect tracking (ticket keys are not available) |
+| GitHub Actions and GameCI | Continuous integration: runs both suites on every push and pull request |
 | Spreadsheet | Original manual test execution record |
 
 ---
@@ -107,6 +108,7 @@ Functional, unit-level (single component), integration (two components passing a
 - Unity Editor: 2020.3.0f1
 - Manual runs: Windows build v0.2 (original playtest) and Play Mode in the editor (post-fix checks)
 - Automated runs: Unity Test Runner in the editor. Tests build their objects in code and do not need the third-party art or audio, which are excluded from the repository.
+- Continuous integration: GitHub Actions with GameCI's unity-test-runner on an Ubuntu container, running Unity 2020.3.0f1
 
 ---
 
@@ -120,7 +122,7 @@ Functional, unit-level (single component), integration (two components passing a
 
 ## 10. Exit criteria
 
-- All automated tests pass on the final commit.
+- All automated tests pass on the final commit, locally and in the CI run for that commit.
 - All High priority manual cases have been executed against the current build.
 - Every documented defect has a status backed by evidence; no High severity defect remains open.
 - Remaining gaps are listed under known limitations.

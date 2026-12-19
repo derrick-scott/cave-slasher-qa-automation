@@ -5,6 +5,7 @@ A QA automation and software testing portfolio project built around Cave Slasher
 ![Unity](https://img.shields.io/badge/Unity-2020.3.0f1-black)
 ![C#](https://img.shields.io/badge/C%23-Game%20Logic-purple)
 ![Unity Test Framework](https://img.shields.io/badge/Unity%20Test%20Framework-1.1.22-green)
+[![Unity Tests](https://github.com/derrick-scott/cave-slasher-qa-automation/actions/workflows/unity-tests.yml/badge.svg)](https://github.com/derrick-scott/cave-slasher-qa-automation/actions/workflows/unity-tests.yml)
 
 **[Portfolio](https://derrick-scott.github.io/) · [LinkedIn](https://www.linkedin.com/in/derrick-scott-980109236/) · [Test Plan](docs/test-plan.md)**
 
@@ -19,6 +20,7 @@ Rather than leaving the manual results in a spreadsheet, I built a complete test
 - Manual playtesting: 4 testers, 49 scripted steps, and bugs tracked in Jira
 - Automated Edit Mode and Play Mode tests using the Unity Test Framework
 - A defect workflow where each fix is backed by a test that failed first and passed after
+- A GitHub Actions workflow that runs both test suites on a clean machine for every push and pull request
 
 I later added a documentation layer: a test plan, migrated and improved manual test cases, a requirements traceability matrix, structured bug reports, and an execution report.
 
@@ -32,7 +34,7 @@ The intended audience includes hiring managers, QA leads, and engineers evaluati
 | Manual test cases | 57 (49 migrated from the original playtest, 8 added as regression cases) |
 | Defects documented | 12 (BUG-001 to BUG-012), plus 1 enhancement and 1 open observation |
 | Defects with a failing test that turned green after the fix | 7 (BUG-002, 007 mitigation only, 008, 009, 010, 011, 012) |
-| Continuous integration | Not implemented yet |
+| Continuous integration | GitHub Actions runs both suites on every push and pull request |
 
 ---
 
@@ -105,6 +107,7 @@ Each defect that has an automated test follows this path. A suspected defect is 
 - Manual test cases migrated and improved from the original playtest, plus new regression cases
 - Requirements traceability matrix linking features, manual cases, automated tests, and defects
 - Tests that build their own objects in code, so the suite does not depend on licensed art or audio
+- Continuous integration with GitHub Actions: both suites run on a clean machine for every push and pull request, and the results are kept as a downloadable artifact
 - Honest documentation of limitations and manual-only areas
 
 ---
@@ -125,7 +128,7 @@ Each defect that has an automated test follows this path. A suspected defect is 
 
 ### Defect Evidence: BUG-002 After the Fix
 
-![BUG-002 Passing Tests](docs/evidence/screenshots/BUG-002-test-green.png)
+![BUG-002 Passing Tests](docs/evidence/screenshots/BUG-002-tests-green.png)
 
 ### Defect Evidence: BUG-002 Recording Before the Fix
 
@@ -199,14 +202,13 @@ A fix is only proven when a test fails before it and passes after. That pairing 
 - Audio, animation quality, and visual feedback are verified manually only.
 - Some defect severities and priorities were assigned retrospectively. Original Jira ticket keys are not available.
 - The original manual testing included the developer as one of four testers.
-- Continuous integration is not set up.
+- CI depends on a Unity Personal license activated through GitHub secrets. Activation for older editors is fragile and may need maintenance.
 - The BUG-007 animation glitch is still open and manual-only; only the game over screen mitigation is automated.
 
 ---
 
 ## Future Improvements
 
-- GitHub Actions workflow for automated runs (needs a Unity license activation step)
 - Tests that use a real Animator controller to exercise animation events
 - Audio call counting through a test spy
 - Extending attacker-owned damage to the boss, boss attacks, and spikes
@@ -219,6 +221,10 @@ A fix is only proven when a test fails before it and passes after. That pairing 
 
 ```text
 cave-slasher-qa-automation/
+│
+├── .github/
+│   └── workflows/
+│       └── unity-tests.yml             # runs both test suites on GitHub Actions
 │
 ├── Assets/
 │   ├── 2D Assets/Scripts/              # game scripts (assembly CaveSlasher.Game)
@@ -266,6 +272,7 @@ cave-slasher-qa-automation/
 | Play Mode Tests | Verify gameplay logic and integration with the game loop running | Pass or fail per case |
 | Manual Reproduction | Confirm an automated failure in the real game before logging a defect | Frequency tallies and bug report evidence |
 | Defect Documentation | Record each defect with steps, severity, priority, fix, and verification | Bug reports, traceability matrix, execution report |
+| Continuous Integration | Run both suites on a clean machine for every push and pull request | Pass or fail check and downloadable test results |
 
 ---
 
@@ -281,6 +288,7 @@ cave-slasher-qa-automation/
 ### Tracking and Version Control
 
 - Git and GitHub Desktop
+- GitHub Actions with GameCI's unity-test-runner (continuous integration)
 - Jira (original defect tracking)
 
 ### Documentation and Tooling
@@ -306,13 +314,15 @@ Unity 2020.3.0f1. The third-party art and audio are not included because of lice
 3. Open **Window → General → Test Runner**
 4. Run the **EditMode** tab, then the **PlayMode** tab
 
-To run both suites from the command line on Windows, close the editor and run `tools\run-tests.ps1` from the repository root.
+To run both suites from the command line on Windows, close the editor and run `tools\run-tests.ps1` from the repository root. The workflow in `.github/workflows/unity-tests.yml` runs the same suites on GitHub Actions.
 
 ---
 
 ## Test Results
 
 Latest run (2026-12-10, commit `7efa47a`): all tests passed, 55 of 55 (Edit Mode 16, Play Mode 39, 0 failed, 0 skipped). See the [execution report](docs/test-execution-report.md).
+
+The same suite runs automatically on GitHub Actions for every push and pull request. See the [Actions tab](https://github.com/derrick-scott/cave-slasher-qa-automation/actions).
 
 ---
 
@@ -326,6 +336,7 @@ Latest run (2026-12-10, commit `7efa47a`): all tests passed, 55 of 55 (Edit Mode
 - [Test execution report](docs/test-execution-report.md)
 - Automated Edit Mode and Play Mode test suites
 - Test runner script
+- GitHub Actions workflow for continuous integration
 
 ---
 
